@@ -1,0 +1,34 @@
+<div class="space-y-6">
+  <app-breadcrumb [items]="['App', ('NAV.USERS' | translate), 'Detail']" />
+
+  <app-card>
+    <div class="flex flex-wrap items-center gap-4">
+      <app-avatar name="Ariana Cruz" [size]="56" />
+      <div class="flex-1">
+        <div class="text-lg font-semibold">Ariana Cruz</div>
+        <div class="text-sm text-[var(--muted)]">Admin • ariana@plate.com</div>
+      </div>
+      <app-badge label="Active" variant="success" />
+      <button class="h-9 px-4 rounded-[var(--r-md)] border border-[var(--border)]">Edit</button>
+    </div>
+  </app-card>
+
+  <app-tabs [tabs]="tabs" [active]="0" />
+
+  <div class="grid gap-4 grid-cols-1 xl:grid-cols-2">
+    <app-card title="Profile Summary">
+      <ul class="space-y-2 text-sm">
+        <li><span class="text-[var(--muted)]">Location:</span> Tehran</li>
+        <li><span class="text-[var(--muted)]">Joined:</span> Jan 12, 2025</li>
+        <li><span class="text-[var(--muted)]">Teams:</span> Security, Compliance</li>
+      </ul>
+    </app-card>
+    <app-card title="Recent Activity">
+      <ul class="space-y-2 text-sm">
+        <li>Logged in from new device</li>
+        <li>Updated MFA settings</li>
+        <li>Exported audit report</li>
+      </ul>
+    </app-card>
+  </div>
+</div>

@@ -1,0 +1,13 @@
+<div class="min-h-screen flex items-center justify-center bg-[var(--bg)] p-6">
+  <app-card title="{{ 'COMMON.OTP' | translate }}" class="w-full max-w-md">
+    <div class="space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <input *ngFor="let i of [1,2,3,4,5,6]" class="w-12 h-12 text-center rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--bg)]" maxlength="1" />
+      </div>
+      <button class="h-11 w-full rounded-[var(--r-md)] bg-[var(--primary)] text-white">
+        {{ 'COMMON.CONFIRM' | translate }}
+      </button>
+      <div class="text-sm text-center text-[var(--muted)]">Resend in 00:45</div>
+    </div>
+  </app-card>
+</div>

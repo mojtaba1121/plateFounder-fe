@@ -1,0 +1,52 @@
+@import './styles/tokens.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+html[dir='rtl'] body {
+  font-family: "Tahoma", "Segoe UI", "Arial", sans-serif;
+}
+
+html[dir='ltr'] body {
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+app-sidebar,
+app-topbar,
+app-shell,
+app-card,
+app-table,
+app-modal,
+app-toast,
+app-form,
+app-input,
+app-select,
+app-date-range,
+app-chart,
+app-breadcrumb,
+app-pagination,
+app-tabs,
+app-badge,
+app-avatar {
+  display: block;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}

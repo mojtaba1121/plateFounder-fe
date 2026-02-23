@@ -1,0 +1,56 @@
+<div class="space-y-6">
+  <app-breadcrumb [items]="['App', ('NAV.SETTINGS' | translate)]" />
+
+  <div class="grid gap-4 grid-cols-1 xl:grid-cols-2">
+    <app-card title="Organization Settings">
+      <app-form>
+        <app-input label="Organization Name" placeholder="Plate Founder Inc." />
+        <app-input label="Primary Domain" placeholder="platefounder.io" />
+        <app-select label="Timezone" [options]="['UTC+03:30', 'UTC+00', 'UTC+04:00']" />
+      </app-form>
+    </app-card>
+
+    <app-card title="Branding">
+      <div class="space-y-3">
+        <div class="h-24 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--bg)] flex items-center justify-center">
+          Logo Upload Placeholder
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="h-8 w-8 rounded-full bg-[var(--primary)]"></div>
+          <div class="text-sm text-[var(--muted)]">Primary color</div>
+        </div>
+      </div>
+    </app-card>
+  </div>
+
+  <div class="grid gap-4 grid-cols-1 xl:grid-cols-2">
+    <app-card title="Notifications">
+      <div class="space-y-2 text-sm">
+        <label class="flex items-center gap-2">
+          <input type="checkbox" checked /> Email alerts
+        </label>
+        <label class="flex items-center gap-2">
+          <input type="checkbox" checked /> SMS alerts
+        </label>
+        <label class="flex items-center gap-2">
+          <input type="checkbox" /> Weekly summary
+        </label>
+      </div>
+    </app-card>
+
+    <app-card title="Security">
+      <div class="space-y-2 text-sm text-[var(--muted)]">
+        <div>Enforce MFA</div>
+        <div>Password rotation: 90 days</div>
+        <a routerLink="/app/settings/security" class="underline">Open security settings</a>
+      </div>
+    </app-card>
+  </div>
+
+  <app-card title="API Keys">
+    <div class="flex items-center justify-between">
+      <div class="text-sm text-[var(--muted)]">Manage API keys for integrations.</div>
+      <a routerLink="/app/settings/api-keys" class="text-sm underline">Open API Keys</a>
+    </div>
+  </app-card>
+</div>

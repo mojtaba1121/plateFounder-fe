@@ -1,0 +1,16 @@
+<!-- Tailwind mapping: bg-[var(--bg)] text-[var(--text)] border border-[var(--border)] rounded-[var(--r-md)] -->
+<div class="space-y-2" [ngClass]="stateClasses(state)">
+  <div class="text-sm text-[var(--muted)]">{{ label }}</div>
+  <div class="flex gap-2">
+    <input
+      class="px-3 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--bg)]"
+      [ngClass]="variant === 'compact' ? 'h-9 text-sm' : 'h-10'"
+      placeholder="From"
+    />
+    <input
+      class="px-3 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--bg)]"
+      [ngClass]="variant === 'compact' ? 'h-9 text-sm' : 'h-10'"
+      placeholder="To"
+    />
+  </div>
+</div>

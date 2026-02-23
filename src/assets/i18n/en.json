@@ -1,0 +1,28 @@
+{
+  "NAV": {
+    "DASHBOARD": "Dashboard",
+    "USERS": "Users",
+    "ROLES": "Roles & Permissions",
+    "REPORTS": "Reports",
+    "AUDIT_LOGS": "Audit Logs",
+    "SECURITY": "Security",
+    "SETTINGS": "Settings"
+  },
+  "COMMON": {
+    "SEARCH": "Search",
+    "NOTIFICATIONS": "Notifications",
+    "LOGIN": "Login",
+    "PASSWORD": "Password",
+    "OTP": "One-Time Password (OTP)",
+    "CAPTCHA": "CAPTCHA",
+    "FORGOT_PASSWORD": "Forgot Password",
+    "CHANGE_PASSWORD": "Change Password",
+    "ACTIVE": "Active",
+    "DISABLED": "Disabled",
+    "EXPORT": "Export",
+    "FILTER": "Filter",
+    "DATE_RANGE": "Date Range",
+    "CONFIRM": "Confirm",
+    "CANCEL": "Cancel"
+  }
+}

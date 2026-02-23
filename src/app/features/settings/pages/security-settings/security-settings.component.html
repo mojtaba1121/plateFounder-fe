@@ -1,0 +1,41 @@
+<div class="space-y-6">
+  <app-breadcrumb [items]="['App', ('NAV.SECURITY' | translate)]" />
+
+  <div class="grid gap-4 grid-cols-1 xl:grid-cols-2">
+    <app-card title="Security Controls">
+      <div class="space-y-2 text-sm">
+        <label class="flex items-center gap-2">
+          <input type="checkbox" checked /> Enforce MFA
+        </label>
+        <label class="flex items-center gap-2">
+          <input type="checkbox" /> Require device approval
+        </label>
+        <label class="flex items-center gap-2">
+          <input type="checkbox" checked /> Session timeout (30m)
+        </label>
+      </div>
+    </app-card>
+
+    <app-card title="{{ 'COMMON.CHANGE_PASSWORD' | translate }}">
+      <div class="space-y-4">
+        <app-input label="Current Password" type="password" placeholder="••••••" />
+        <app-input label="New Password" type="password" placeholder="••••••" />
+        <app-input label="Confirm Password" type="password" placeholder="••••••" />
+        <div class="space-y-2">
+          <div class="h-2 rounded-full bg-[var(--border)]">
+            <div class="h-2 rounded-full bg-[var(--primary)] w-3/4"></div>
+          </div>
+          <ul class="text-xs text-[var(--muted)] list-disc ps-4">
+            <li>At least 8 characters</li>
+            <li>One uppercase letter</li>
+            <li>One number</li>
+            <li>One special character</li>
+          </ul>
+        </div>
+        <button class="h-10 w-full rounded-[var(--r-md)] bg-[var(--primary)] text-white">
+          {{ 'COMMON.CONFIRM' | translate }}
+        </button>
+      </div>
+    </app-card>
+  </div>
+</div>

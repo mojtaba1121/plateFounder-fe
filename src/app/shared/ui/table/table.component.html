@@ -1,0 +1,26 @@
+<!-- Tailwind mapping: bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] rounded-[var(--r-lg)] -->
+<div class="overflow-hidden rounded-[var(--r-lg)] border border-[var(--border)]" [ngClass]="stateClasses(state)">
+  <table class="w-full text-sm">
+    <thead class="bg-[var(--bg)] text-[var(--muted)]">
+      <tr>
+        <th
+          *ngFor="let h of headers"
+          class="text-start"
+          [ngClass]="variant === 'compact' ? 'px-3 py-2 text-xs' : 'px-4 py-3'"
+        >
+          {{ h }}
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let row of rows" class="border-t border-[var(--border)]">
+        <td
+          *ngFor="let cell of row"
+          [ngClass]="variant === 'compact' ? 'px-3 py-2 text-xs' : 'px-4 py-3'"
+        >
+          {{ cell }}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

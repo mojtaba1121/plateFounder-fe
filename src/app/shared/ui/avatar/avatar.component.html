@@ -1,0 +1,12 @@
+<!-- Tailwind mapping: bg-[var(--primary)] text-white rounded-full -->
+<div
+  class="flex items-center justify-center bg-[var(--primary)] text-white"
+  [style.width.px]="size"
+  [style.height.px]="size"
+  [ngClass]="[
+    variant === 'square' ? 'rounded-[var(--r-md)]' : 'rounded-full',
+    ...stateClasses(state)
+  ]"
+>
+  {{ initials() }}
+</div>

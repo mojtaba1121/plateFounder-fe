@@ -1,0 +1,30 @@
+<div class="space-y-6">
+  <app-breadcrumb [items]="['App', ('NAV.AUDIT_LOGS' | translate)]" />
+
+  <app-card title="Advanced Filters">
+    <div class="grid gap-4 grid-cols-1 md:grid-cols-4">
+      <app-input label="Actor" placeholder="Name or email" />
+      <app-select label="Action" [options]="['All', 'Login', 'Update', 'Export']" />
+      <app-date-range [label]="('COMMON.DATE_RANGE' | translate)" />
+      <div class="flex items-end">
+        <button class="h-10 w-full rounded-[var(--r-md)] bg-[var(--primary)] text-white">
+          {{ 'COMMON.FILTER' | translate }}
+        </button>
+      </div>
+    </div>
+  </app-card>
+
+  <app-card title="Audit Log Entries">
+    <app-table [headers]="headers" [rows]="rows" />
+  </app-card>
+
+  <app-card title="Detail Drawer Placeholder">
+    <div class="text-sm text-[var(--muted)]">
+      Select a log entry to open the detail drawer with metadata and before/after diffs.
+    </div>
+  </app-card>
+
+  <app-modal [open]="false" title="Log Details">
+    <div class="text-sm text-[var(--muted)]">Detail drawer placeholder for selected log entry.</div>
+  </app-modal>
+</div>

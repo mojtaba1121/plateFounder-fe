@@ -1,0 +1,11 @@
+<div class="space-y-6">
+  <app-breadcrumb [items]="['App', ('NAV.ROLES' | translate)]" />
+
+  <app-card title="Roles">
+    <div class="flex items-center justify-between mb-4">
+      <div class="text-sm text-[var(--muted)]">Manage roles and access levels.</div>
+      <a routerLink="/app/roles/permissions" class="text-sm underline">Permission Matrix</a>
+    </div>
+    <app-table [headers]="headers" [rows]="rows" />
+  </app-card>
+</div>

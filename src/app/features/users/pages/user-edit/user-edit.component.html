@@ -1,0 +1,18 @@
+<div class="space-y-6">
+  <app-breadcrumb [items]="['App', ('NAV.USERS' | translate), 'New User']" />
+
+  <app-card title="Create User">
+    <app-form>
+      <div class="grid gap-4 grid-cols-1 md:grid-cols-2">
+        <app-input label="First Name" placeholder="Ariana" />
+        <app-input label="Last Name" placeholder="Cruz" />
+        <app-input label="Email" placeholder="ariana@plate.com" />
+        <app-select label="Role" [options]="['Admin', 'Manager', 'Viewer']" />
+      </div>
+      <div class="flex items-center gap-2">
+        <button class="h-10 px-4 rounded-[var(--r-md)] bg-[var(--primary)] text-white">Save</button>
+        <button class="h-10 px-4 rounded-[var(--r-md)] border border-[var(--border)]">Cancel</button>
+      </div>
+    </app-form>
+  </app-card>
+</div>

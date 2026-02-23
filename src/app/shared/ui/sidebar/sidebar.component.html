@@ -1,0 +1,87 @@
+<!-- Tailwind mapping: bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] rounded-[var(--r-lg)] -->
+<aside
+  class="bg-[var(--surface)] text-[var(--text)] border-[var(--border)] transition-all duration-200"
+  [ngClass]="[
+    mode === 'app' ? 'h-screen sticky top-0' : 'h-full',
+    !collapsed && variant === 'compact' && theme.dir() === 'ltr' ? 'w-56 border-r' : '',
+    !collapsed && variant === 'compact' && theme.dir() === 'rtl' ? 'w-56 border-l' : '',
+    !collapsed && variant === 'default' && theme.dir() === 'ltr' ? 'w-64 border-r' : '',
+    !collapsed && variant === 'default' && theme.dir() === 'rtl' ? 'w-64 border-l' : '',
+    collapsed && theme.dir() === 'ltr' ? 'w-20 border-r' : '',
+    collapsed && theme.dir() === 'rtl' ? 'w-20 border-l' : '',
+    ...stateClasses(state)
+  ]"
+>
+  <div class="flex items-center justify-between p-4 border-b border-[var(--border)]">
+    <div class="flex items-center gap-2">
+      <div class="h-9 w-9 rounded-[var(--r-lg)] bg-[var(--primary)] text-white flex items-center justify-center">PF</div>
+      <span *ngIf="!collapsed" class="font-semibold">plateFounder</span>
+    </div>
+    <button
+      class="text-[var(--muted)] hover:text-[var(--text)]"
+      (click)="toggleRequested.emit()"
+      aria-label="Toggle sidebar"
+    >
+      ☰
+    </button>
+  </div>
+
+  <nav class="p-4 space-y-2 text-sm">
+    <a
+      routerLink="/app/dashboard"
+      routerLinkActive="bg-[var(--primary)] text-white"
+      class="flex items-center gap-3 px-3 py-2 rounded-[var(--r-md)] hover:bg-[var(--surface)] border border-transparent"
+    >
+      <span>◼</span>
+      <span *ngIf="!collapsed">{{ 'NAV.DASHBOARD' | translate }}</span>
+    </a>
+    <a
+      routerLink="/app/users"
+      routerLinkActive="bg-[var(--primary)] text-white"
+      class="flex items-center gap-3 px-3 py-2 rounded-[var(--r-md)] hover:bg-[var(--surface)]"
+    >
+      <span>◼</span>
+      <span *ngIf="!collapsed">{{ 'NAV.USERS' | translate }}</span>
+    </a>
+    <a
+      routerLink="/app/roles"
+      routerLinkActive="bg-[var(--primary)] text-white"
+      class="flex items-center gap-3 px-3 py-2 rounded-[var(--r-md)] hover:bg-[var(--surface)]"
+    >
+      <span>◼</span>
+      <span *ngIf="!collapsed">{{ 'NAV.ROLES' | translate }}</span>
+    </a>
+    <a
+      routerLink="/app/reports"
+      routerLinkActive="bg-[var(--primary)] text-white"
+      class="flex items-center gap-3 px-3 py-2 rounded-[var(--r-md)] hover:bg-[var(--surface)]"
+    >
+      <span>◼</span>
+      <span *ngIf="!collapsed">{{ 'NAV.REPORTS' | translate }}</span>
+    </a>
+    <a
+      routerLink="/app/audit-logs"
+      routerLinkActive="bg-[var(--primary)] text-white"
+      class="flex items-center gap-3 px-3 py-2 rounded-[var(--r-md)] hover:bg-[var(--surface)]"
+    >
+      <span>◼</span>
+      <span *ngIf="!collapsed">{{ 'NAV.AUDIT_LOGS' | translate }}</span>
+    </a>
+    <a
+      routerLink="/app/security"
+      routerLinkActive="bg-[var(--primary)] text-white"
+      class="flex items-center gap-3 px-3 py-2 rounded-[var(--r-md)] hover:bg-[var(--surface)]"
+    >
+      <span>◼</span>
+      <span *ngIf="!collapsed">{{ 'NAV.SECURITY' | translate }}</span>
+    </a>
+    <a
+      routerLink="/app/settings"
+      routerLinkActive="bg-[var(--primary)] text-white"
+      class="flex items-center gap-3 px-3 py-2 rounded-[var(--r-md)] hover:bg-[var(--surface)]"
+    >
+      <span>◼</span>
+      <span *ngIf="!collapsed">{{ 'NAV.SETTINGS' | translate }}</span>
+    </a>
+  </nav>
+</aside>

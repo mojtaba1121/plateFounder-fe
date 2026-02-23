@@ -1,0 +1,112 @@
+:root {
+  /* Neutral / base (light) */
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #64748b;
+
+  /* Default palette (Blue) */
+  --primary: #2563eb;
+  --secondary: #0ea5e9;
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --info: #0284c7;
+
+  /* Radii */
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-2xl: 20px;
+}
+
+html.dark {
+  /* Neutral / base (dark) */
+  --bg: #0b1220;
+  --surface: #0f172a;
+  --border: #1e293b;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+}
+
+html[data-palette='blue'] {
+  --primary: #2563eb;
+  --secondary: #0ea5e9;
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --info: #0284c7;
+}
+
+html[data-palette='emerald'] {
+  --primary: #10b981;
+  --secondary: #14b8a6;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --info: #06b6d4;
+}
+
+html[data-palette='purple'] {
+  --primary: #7c3aed;
+  --secondary: #a855f7;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --info: #3b82f6;
+}
+
+html[data-palette='amber'] {
+  --primary: #f59e0b;
+  --secondary: #f97316;
+  --success: #16a34a;
+  --warning: #f59e0b;
+  --danger: #dc2626;
+  --info: #0ea5e9;
+}
+
+html.dark[data-palette='blue'] {
+  --primary: #3b82f6;
+  --secondary: #38bdf8;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #f87171;
+  --info: #38bdf8;
+}
+
+html.dark[data-palette='emerald'] {
+  --primary: #34d399;
+  --secondary: #2dd4bf;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --info: #22d3ee;
+}
+
+html.dark[data-palette='purple'] {
+  --primary: #a855f7;
+  --secondary: #c084fc;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --info: #60a5fa;
+}
+
+html.dark[data-palette='amber'] {
+  --primary: #fbbf24;
+  --secondary: #fb923c;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --info: #38bdf8;
+}
+
+/* Wireframe mode (grayscale) */
+html[data-wireframe='1'] {
+  --primary: #64748b;
+  --secondary: #94a3b8;
+  --success: #64748b;
+  --warning: #94a3b8;
+  --danger: #64748b;
+  --info: #94a3b8;
+}

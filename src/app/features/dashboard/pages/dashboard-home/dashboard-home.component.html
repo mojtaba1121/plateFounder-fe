@@ -1,0 +1,35 @@
+<div class="space-y-6">
+  <app-breadcrumb [items]="['App', ('NAV.DASHBOARD' | translate)]" />
+
+  <div class="grid gap-4 grid-cols-1 md:grid-cols-2 xl:grid-cols-4">
+    <app-card *ngFor="let kpi of kpis" [title]="kpi.label">
+      <div class="text-2xl font-semibold">{{ kpi.value }}</div>
+      <div class="text-xs text-[var(--muted)]">{{ kpi.trend }}</div>
+    </app-card>
+  </div>
+
+  <div class="grid gap-4 grid-cols-1 xl:grid-cols-3">
+    <app-card title="User Growth">
+      <app-chart [options]="lineOptions()" [rtl]="isRtl" />
+    </app-card>
+    <app-card title="Daily Active Users">
+      <app-chart [options]="barOptions()" [rtl]="isRtl" />
+    </app-card>
+    <app-card title="Roles Distribution">
+      <app-chart [options]="donutOptions()" [rtl]="isRtl" />
+    </app-card>
+  </div>
+
+  <div class="grid gap-4 grid-cols-1 xl:grid-cols-3">
+    <app-card title="Recent Activity" class="xl:col-span-2">
+      <app-table [headers]="recentHeaders" [rows]="recentRows" />
+    </app-card>
+    <app-card title="Alerts">
+      <div class="space-y-3">
+        <app-badge label="Unusual login detected" variant="warning" />
+        <app-badge label="API usage spike" variant="danger" />
+        <app-badge label="Weekly report ready" variant="success" />
+      </div>
+    </app-card>
+  </div>
+</div>

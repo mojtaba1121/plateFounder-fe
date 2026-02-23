@@ -1,0 +1,104 @@
+<div class="space-y-8">
+  <app-breadcrumb [items]="['App', 'UI Kit']" />
+
+  <section class="space-y-4">
+    <div class="text-lg font-semibold">Sidebar & Topbar</div>
+    <div class="grid gap-4 grid-cols-1 xl:grid-cols-2">
+      <div class="space-y-3">
+        <div
+          *ngFor="let state of states"
+          class="border border-[var(--border)] rounded-[var(--r-lg)] overflow-hidden"
+        >
+          <app-topbar [state]="state" [variant]="'dense'" />
+        </div>
+      </div>
+      <div class="grid gap-3 grid-cols-2">
+        <div
+          *ngFor="let state of states"
+          class="border border-[var(--border)] rounded-[var(--r-lg)] overflow-hidden h-52"
+        >
+          <app-sidebar [collapsed]="true" [variant]="'compact'" [state]="state" [mode]="'inline'" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="space-y-4">
+    <div class="text-lg font-semibold">Cards</div>
+    <div class="grid gap-4 grid-cols-1 md:grid-cols-3">
+      <app-card *ngFor="let state of states" [title]="state" [state]="state">
+        State preview
+      </app-card>
+    </div>
+  </section>
+
+  <section class="space-y-4">
+    <div class="text-lg font-semibold">Tables</div>
+    <div class="grid gap-4 grid-cols-1 md:grid-cols-2">
+      <app-table *ngFor="let state of states" [headers]="headers" [rows]="rows" [state]="state" />
+    </div>
+  </section>
+
+  <section class="space-y-4">
+    <div class="text-lg font-semibold">Forms</div>
+    <div class="grid gap-4 grid-cols-1 md:grid-cols-2">
+      <app-form *ngFor="let state of states" [title]="'Form ' + state" [state]="state">
+        <app-input label="Field" placeholder="Type here" [state]="state" />
+      </app-form>
+      <app-select *ngFor="let state of states" [label]="'Select ' + state" [options]="['One', 'Two']" [state]="state" />
+      <app-date-range *ngFor="let state of states" [state]="state" />
+    </div>
+  </section>
+
+  <section class="space-y-4">
+    <div class="text-lg font-semibold">Breadcrumbs</div>
+    <div class="grid gap-3 grid-cols-1 md:grid-cols-2">
+      <app-breadcrumb *ngFor="let state of states" [items]="['App', 'Section', state]" [state]="state" />
+    </div>
+  </section>
+
+  <section class="space-y-4">
+    <div class="text-lg font-semibold">Tabs & Pagination</div>
+    <div class="grid gap-4 grid-cols-1 md:grid-cols-2">
+      <app-tabs *ngFor="let state of states" [tabs]="['Overview', 'Details', 'History']" [active]="1" [state]="state" />
+      <app-pagination *ngFor="let state of states" [page]="2" [totalPages]="6" [state]="state" />
+    </div>
+  </section>
+
+  <section class="space-y-4">
+    <div class="text-lg font-semibold">Badges & Avatars</div>
+    <div class="grid gap-4 grid-cols-1 md:grid-cols-2">
+      <div class="flex flex-wrap items-center gap-3">
+        <app-badge *ngFor="let state of states" [label]="state" [state]="state" />
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <app-avatar *ngFor="let state of states" [name]="state + ' User'" [state]="state" />
+      </div>
+    </div>
+  </section>
+
+  <section class="space-y-4">
+    <div class="text-lg font-semibold">Charts</div>
+    <div class="grid gap-4 grid-cols-1 md:grid-cols-2">
+      <app-chart *ngFor="let state of states" [options]="chartOptions" [state]="state" [height]="200" />
+    </div>
+  </section>
+
+  <section class="space-y-4">
+    <div class="text-lg font-semibold">Toasts & Modals</div>
+    <div class="grid gap-4 grid-cols-1 md:grid-cols-3">
+      <app-toast *ngFor="let state of states" [message]="'Toast ' + state" [state]="state" variant="info" />
+    </div>
+    <div class="grid gap-4 grid-cols-1 md:grid-cols-2">
+      <app-modal
+        *ngFor="let state of states"
+        [open]="true"
+        [mode]="'inline'"
+        [title]="'Modal ' + state"
+        [state]="state"
+      >
+        <div class="text-sm text-[var(--muted)]">Modal content placeholder.</div>
+      </app-modal>
+    </div>
+  </section>
+</div>

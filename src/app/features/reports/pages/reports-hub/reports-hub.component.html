@@ -1,0 +1,35 @@
+<div class="space-y-6">
+  <app-breadcrumb [items]="['App', ('NAV.REPORTS' | translate)]" />
+
+  <div class="grid gap-4 grid-cols-1 xl:grid-cols-3">
+    <app-card title="Login History">
+      <div class="text-sm text-[var(--muted)]">Security login insights.</div>
+      <div class="mt-4 flex gap-2">
+        <a routerLink="/app/reports/login-history" class="h-9 px-3 rounded-[var(--r-md)] bg-[var(--primary)] text-white">Open</a>
+        <button class="h-9 px-3 rounded-[var(--r-md)] border border-[var(--border)]">{{ 'COMMON.EXPORT' | translate }}</button>
+      </div>
+    </app-card>
+    <app-card title="User Activity">
+      <div class="text-sm text-[var(--muted)]">Behavior and engagement.</div>
+      <div class="mt-4 flex gap-2">
+        <a routerLink="/app/reports/user-activity" class="h-9 px-3 rounded-[var(--r-md)] bg-[var(--primary)] text-white">Open</a>
+        <button class="h-9 px-3 rounded-[var(--r-md)] border border-[var(--border)]">{{ 'COMMON.EXPORT' | translate }}</button>
+      </div>
+    </app-card>
+    <app-card title="Security">
+      <div class="text-sm text-[var(--muted)]">Threat analytics.</div>
+      <div class="mt-4 flex gap-2">
+        <a routerLink="/app/reports/security" class="h-9 px-3 rounded-[var(--r-md)] bg-[var(--primary)] text-white">Open</a>
+        <button class="h-9 px-3 rounded-[var(--r-md)] border border-[var(--border)]">{{ 'COMMON.EXPORT' | translate }}</button>
+      </div>
+    </app-card>
+  </div>
+
+  <app-card title="Scheduled Reports">
+    <div class="flex items-center justify-between mb-4">
+      <div class="text-sm text-[var(--muted)]">Automated delivery schedule.</div>
+      <button class="h-9 px-3 rounded-[var(--r-md)] border border-[var(--border)]">New Schedule</button>
+    </div>
+    <app-table [headers]="headers" [rows]="rows" />
+  </app-card>
+</div>

@@ -1,0 +1,25 @@
+<!-- Tailwind mapping: bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] rounded-[var(--r-md)] -->
+<div class="flex items-center gap-2" [ngClass]="stateClasses(state)">
+  <button
+    class="px-3 rounded-[var(--r-md)] border border-[var(--border)]"
+    [ngClass]="variant === 'compact' ? 'h-8 text-xs' : 'h-9'"
+  >
+    Prev
+  </button>
+  <button
+    *ngFor="let p of pages()"
+    class="w-9 rounded-[var(--r-md)] border border-[var(--border)]"
+    [ngClass]="[
+      p === page ? 'bg-[var(--primary)] text-white' : '',
+      variant === 'compact' ? 'h-8 text-xs' : 'h-9'
+    ]"
+  >
+    {{ p }}
+  </button>
+  <button
+    class="px-3 rounded-[var(--r-md)] border border-[var(--border)]"
+    [ngClass]="variant === 'compact' ? 'h-8 text-xs' : 'h-9'"
+  >
+    Next
+  </button>
+</div>

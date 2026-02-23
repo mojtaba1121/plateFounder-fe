@@ -1,0 +1,11 @@
+<!-- Tailwind mapping: bg-[var(--bg)] text-[var(--text)] border border-[var(--border)] rounded-[var(--r-md)] -->
+<label class="block text-sm space-y-2" [ngClass]="stateClasses(state)">
+  <span class="text-[var(--muted)]">{{ label }}</span>
+  <input
+    class="w-full px-3 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--bg)]"
+    [type]="type"
+    [placeholder]="placeholder"
+    [(ngModel)]="model"
+    [ngClass]="variant === 'compact' ? 'h-9 text-sm' : 'h-10'"
+  />
+</label>

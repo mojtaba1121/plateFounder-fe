@@ -1,0 +1,9 @@
+<!-- Tailwind mapping: text-[var(--muted)] -->
+<nav class="text-sm" [ngClass]="[variant === 'compact' ? 'text-xs' : 'text-sm', ...stateClasses(state)]">
+  <ol class="flex flex-wrap items-center gap-2">
+    <li *ngFor="let item of items; let last = last" class="flex items-center gap-2">
+      <span class="text-[var(--muted)]" [ngClass]="{ 'text-[var(--text)]': last }">{{ item }}</span>
+      <span *ngIf="!last" class="text-[var(--muted)]">/</span>
+    </li>
+  </ol>
+</nav>

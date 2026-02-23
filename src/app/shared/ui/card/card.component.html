@@ -1,0 +1,13 @@
+<!-- Tailwind mapping: bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] rounded-[var(--r-2xl)] p-4 shadow-sm -->
+<div
+  class="p-4 rounded-[var(--r-2xl)]"
+  [ngClass]="[
+    variant === 'default' ? 'bg-[var(--surface)] border border-[var(--border)] shadow-sm' : '',
+    variant === 'outlined' ? 'border border-[var(--border)] bg-transparent' : '',
+    variant === 'flat' ? 'bg-[var(--surface)]' : '',
+    ...stateClasses(state)
+  ]"
+>
+  <div *ngIf="title" class="text-sm font-semibold mb-3">{{ title }}</div>
+  <ng-content />
+</div>

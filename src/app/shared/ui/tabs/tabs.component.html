@@ -1,0 +1,16 @@
+<!-- Tailwind mapping: bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] rounded-[var(--r-lg)] -->
+<div
+  class="flex items-center gap-2 border border-[var(--border)] rounded-[var(--r-lg)] p-1 bg-[var(--surface)]"
+  [ngClass]="[variant === 'underline' ? 'border-b rounded-none bg-transparent' : '', ...stateClasses(state)]"
+>
+  <button
+    *ngFor="let tab of tabs; let i = index"
+    class="px-4 py-2 rounded-[var(--r-md)] text-sm"
+    [ngClass]="[
+      i === active && variant === 'default' ? 'bg-[var(--primary)] text-white' : '',
+      i === active && variant === 'underline' ? 'border-b-2 border-[color:var(--primary)] text-[color:var(--primary)]' : ''
+    ]"
+  >
+    {{ tab }}
+  </button>
+</div>

@@ -1,0 +1,16 @@
+<div class="space-y-6">
+  <app-breadcrumb [items]="['App', ('NAV.ROLES' | translate), 'Matrix']" />
+
+  <app-card title="Permissions Matrix">
+    <div class="grid gap-2" [style.gridTemplateColumns]="'200px repeat(' + roles.length + ', minmax(120px, 1fr))'">
+      <div></div>
+      <div *ngFor="let role of roles" class="text-sm font-semibold text-center">{{ role }}</div>
+      <ng-container *ngFor="let perm of permissions">
+        <div class="text-sm text-[var(--muted)]">{{ perm }}</div>
+        <div *ngFor="let role of roles" class="flex items-center justify-center">
+          <input type="checkbox" class="h-4 w-4" checked />
+        </div>
+      </ng-container>
+    </div>
+  </app-card>
+</div>

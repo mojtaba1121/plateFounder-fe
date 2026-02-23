@@ -1,0 +1,28 @@
+{
+  "NAV": {
+    "DASHBOARD": "داشبورد",
+    "USERS": "کاربران",
+    "ROLES": "نقش‌ها و دسترسی‌ها",
+    "REPORTS": "گزارشات",
+    "AUDIT_LOGS": "لاگ ممیزی",
+    "SECURITY": "امنیت",
+    "SETTINGS": "تنظیمات"
+  },
+  "COMMON": {
+    "SEARCH": "جستجو",
+    "NOTIFICATIONS": "اعلان‌ها",
+    "LOGIN": "ورود",
+    "PASSWORD": "رمز عبور",
+    "OTP": "رمز یکبار مصرف",
+    "CAPTCHA": "کد کپچا",
+    "FORGOT_PASSWORD": "فراموشی رمز",
+    "CHANGE_PASSWORD": "تغییر رمز",
+    "ACTIVE": "فعال",
+    "DISABLED": "غیرفعال",
+    "EXPORT": "خروجی گرفتن",
+    "FILTER": "فیلتر",
+    "DATE_RANGE": "بازه زمانی",
+    "CONFIRM": "تایید",
+    "CANCEL": "لغو"
+  }
+}

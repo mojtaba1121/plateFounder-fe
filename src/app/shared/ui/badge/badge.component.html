@@ -1,0 +1,13 @@
+<!-- Tailwind mapping: bg-[var(--bg)] text-[var(--text)] rounded-full px-3 py-1 -->
+<span
+  class="inline-flex items-center px-3 py-1 rounded-full text-xs border border-[var(--border)]"
+  [ngClass]="[
+    variant === 'success' ? 'bg-[color:var(--success)]/10 text-[color:var(--success)] border-[color:var(--success)]' : '',
+    variant === 'warning' ? 'bg-[color:var(--warning)]/10 text-[color:var(--warning)] border-[color:var(--warning)]' : '',
+    variant === 'danger' ? 'bg-[color:var(--danger)]/10 text-[color:var(--danger)] border-[color:var(--danger)]' : '',
+    variant === 'default' ? 'bg-[var(--bg)] text-[var(--text)]' : '',
+    ...stateClasses(state)
+  ]"
+>
+  {{ label }}
+</span>
