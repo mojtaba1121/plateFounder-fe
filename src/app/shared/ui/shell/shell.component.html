@@ -4,9 +4,11 @@
 >
   <app-sidebar [collapsed]="collapsed()" (toggleRequested)="toggleSidebar()"></app-sidebar>
   <div class="flex-1 min-w-0 flex flex-col">
-    <app-topbar (toggleSidebar)="toggleSidebar()"></app-topbar>
+    <app-topbar (toggleSidebar)="toggleSidebar()" (openAppearance)="openAppearance()"></app-topbar>
     <main class="flex-1 p-6 space-y-6 bg-[var(--bg)]">
       <router-outlet></router-outlet>
     </main>
   </div>
 </div>
+
+<app-appearance-drawer [open]="appearanceOpen()" (closed)="closeAppearance()"></app-appearance-drawer>

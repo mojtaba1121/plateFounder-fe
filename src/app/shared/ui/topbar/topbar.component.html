@@ -38,49 +38,31 @@
     </div>
 
     <div class="flex items-center gap-2">
-      <div class="flex items-center border border-[var(--border)] rounded-[var(--r-md)] overflow-hidden">
-        <button
-          class="px-3 h-9"
-          [ngClass]="{ 'bg-[var(--primary)] text-white': i18n.language() === 'en' }"
-          (click)="setLanguage('en')"
-        >
-          EN
-        </button>
-        <button
-          class="px-3 h-9"
-          [ngClass]="{ 'bg-[var(--primary)] text-white': i18n.language() === 'fa' }"
-          (click)="setLanguage('fa')"
-        >
-          FA
-        </button>
-      </div>
-
       <button
-        class="h-9 px-3 rounded-[var(--r-md)] border border-[var(--border)]"
-        (click)="toggleTheme()"
+        class="h-10 w-10 rounded-[var(--r-md)] border border-[var(--border)] hover:border-[var(--primary)] focus-visible:ring-2 focus-visible:ring-[color:var(--primary)] flex items-center justify-center"
+        (click)="openAppearance.emit()"
+        [attr.aria-label]="'APPEARANCE.TITLE' | translate"
       >
-        {{ theme.isDark() ? 'Dark' : 'Light' }}
+        <svg
+          class="h-5 w-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="4" y1="6" x2="20" y2="6"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="18" x2="20" y2="18"></line>
+          <circle cx="9" cy="6" r="2"></circle>
+          <circle cx="15" cy="12" r="2"></circle>
+          <circle cx="9" cy="18" r="2"></circle>
+        </svg>
       </button>
 
-      <select
-        class="h-9 px-3 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)]"
-        [value]="theme.palette()"
-        (change)="setPalette(($any($event.target).value))"
-      >
-        <option *ngFor="let p of palettes" [value]="p.value">{{ p.label }}</option>
-      </select>
-
-      <button
-        class="h-9 px-3 rounded-[var(--r-md)] border border-[var(--border)]"
-        (click)="toggleWireframe()"
-        [ngClass]="{ 'bg-[var(--muted)] text-white': theme.wireframe() }"
-      >
-        Wireframe
-      </button>
-
-      <button class="h-9 px-3 rounded-[var(--r-md)] border border-[var(--border)]">
-        My Profile ▾
-      </button>
+      <app-profile-menu></app-profile-menu>
     </div>
   </div>
 </header>

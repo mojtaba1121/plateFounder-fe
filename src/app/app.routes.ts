@@ -19,6 +19,8 @@ import { SettingsHomeComponent } from './features/settings/pages/settings-home/s
 import { ApiKeysComponent } from './features/settings/pages/api-keys/api-keys.component';
 import { SecuritySettingsComponent } from './features/settings/pages/security-settings/security-settings.component';
 import { UiKitComponent } from './features/settings/pages/ui-kit/ui-kit.component';
+import { AppearanceSettingsComponent } from './features/settings/pages/appearance-settings/appearance-settings.component';
+import { ProfileSettingsComponent } from './features/settings/pages/profile-settings/profile-settings.component';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'app/dashboard' },
@@ -49,7 +51,9 @@ export const routes: Routes = [
       { path: 'audit-logs', component: AuditLogsListComponent },
       { path: 'security', component: SecuritySettingsComponent },
       { path: 'settings', component: SettingsHomeComponent },
+      { path: 'settings/appearance', component: AppearanceSettingsComponent },
       { path: 'settings/api-keys', component: ApiKeysComponent },
+      { path: 'settings/profile', component: ProfileSettingsComponent },
       { path: 'settings/security', component: SecuritySettingsComponent },
       { path: 'settings/ui-kit', component: UiKitComponent },
       { path: 'components', component: UiKitComponent }

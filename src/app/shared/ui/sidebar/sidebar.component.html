@@ -83,5 +83,13 @@
       <span>◼</span>
       <span *ngIf="!collapsed">{{ 'NAV.SETTINGS' | translate }}</span>
     </a>
+    <a
+      routerLink="/app/settings/appearance"
+      routerLinkActive="bg-[var(--primary)] text-white"
+      class="flex items-center gap-3 px-3 py-2 rounded-[var(--r-md)] hover:bg-[var(--surface)]"
+    >
+      <span>◼</span>
+      <span *ngIf="!collapsed">{{ 'NAV.APPEARANCE' | translate }}</span>
+    </a>
   </nav>
 </aside>

@@ -1,0 +1,9 @@
+<div class="space-y-6">
+  <app-breadcrumb
+    [items]="['App', ('NAV.SETTINGS' | translate), ('NAV.APPEARANCE' | translate)]"
+  ></app-breadcrumb>
+
+  <app-card [title]="'APPEARANCE.TITLE' | translate">
+    <app-appearance-controls />
+  </app-card>
+</div>

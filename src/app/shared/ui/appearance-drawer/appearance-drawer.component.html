@@ -1,0 +1,36 @@
+<div class="fixed inset-0 z-50" [ngClass]="open ? 'pointer-events-auto' : 'pointer-events-none'">
+  <div
+    class="absolute inset-0 bg-black/40 transition-opacity duration-200"
+    [ngClass]="open ? 'opacity-100' : 'opacity-0'"
+    (click)="close()"
+    aria-hidden="true"
+  ></div>
+
+  <section
+    class="absolute top-0 bottom-0 w-[320px] max-w-[85vw] bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] rounded-xl shadow-lg transition-transform duration-200 transform flex flex-col"
+    [ngClass]="panelClasses()"
+    [cdkTrapFocus]="open"
+    [cdkTrapFocusAutoCapture]="open"
+    tabindex="-1"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-hidden]="!open"
+    [attr.inert]="open ? null : ''"
+    [attr.aria-label]="'APPEARANCE.TITLE' | translate"
+  >
+    <div class="flex items-center justify-between p-4 border-b border-[var(--border)]">
+      <div class="font-semibold">{{ 'APPEARANCE.TITLE' | translate }}</div>
+      <button
+        class="h-8 w-8 rounded-[var(--r-md)] border border-[var(--border)] hover:border-[var(--primary)] focus-visible:ring-2 focus-visible:ring-[color:var(--primary)]"
+        (click)="close()"
+        [attr.aria-label]="'COMMON.CLOSE' | translate"
+      >
+        ×
+      </button>
+    </div>
+
+    <div class="p-4 overflow-y-auto">
+      <app-appearance-controls />
+    </div>
+  </section>
+</div>

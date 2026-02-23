@@ -1,0 +1,11 @@
+<div class="space-y-6">
+  <app-breadcrumb
+    [items]="['App', ('NAV.SETTINGS' | translate), ('COMMON.MY_PROFILE' | translate)]"
+  ></app-breadcrumb>
+
+  <app-card [title]="'COMMON.MY_PROFILE' | translate">
+    <div class="text-sm text-[var(--muted)]">
+      {{ 'PROFILE.PLACEHOLDER' | translate }}
+    </div>
+  </app-card>
+</div>

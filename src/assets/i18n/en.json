@@ -6,7 +6,8 @@
     "REPORTS": "Reports",
     "AUDIT_LOGS": "Audit Logs",
     "SECURITY": "Security",
-    "SETTINGS": "Settings"
+    "SETTINGS": "Settings",
+    "APPEARANCE": "Appearance"
   },
   "COMMON": {
     "SEARCH": "Search",
@@ -23,6 +24,30 @@
     "FILTER": "Filter",
     "DATE_RANGE": "Date Range",
     "CONFIRM": "Confirm",
-    "CANCEL": "Cancel"
+    "CANCEL": "Cancel",
+    "CLOSE": "Close",
+    "MY_PROFILE": "My Profile",
+    "LOGOUT": "Logout",
+    "ON": "On",
+    "OFF": "Off"
+  },
+  "APPEARANCE": {
+    "TITLE": "Appearance",
+    "LANGUAGE": "Language",
+    "DIRECTION": "Direction",
+    "THEME": "Theme",
+    "PALETTE": "Palette",
+    "LIGHT": "Light",
+    "DARK": "Dark",
+    "LTR": "LTR",
+    "RTL": "RTL",
+    "WIREFRAME": "Wireframe mode",
+    "PALETTE_BLUE": "Blue",
+    "PALETTE_EMERALD": "Emerald",
+    "PALETTE_PURPLE": "Purple",
+    "PALETTE_AMBER": "Amber"
+  },
+  "PROFILE": {
+    "PLACEHOLDER": "Profile settings will appear here."
   }
 }

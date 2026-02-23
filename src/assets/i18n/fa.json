@@ -6,7 +6,8 @@
     "REPORTS": "گزارشات",
     "AUDIT_LOGS": "لاگ ممیزی",
     "SECURITY": "امنیت",
-    "SETTINGS": "تنظیمات"
+    "SETTINGS": "تنظیمات",
+    "APPEARANCE": "تنظیمات ظاهری"
   },
   "COMMON": {
     "SEARCH": "جستجو",
@@ -23,6 +24,30 @@
     "FILTER": "فیلتر",
     "DATE_RANGE": "بازه زمانی",
     "CONFIRM": "تایید",
-    "CANCEL": "لغو"
+    "CANCEL": "لغو",
+    "CLOSE": "بستن",
+    "MY_PROFILE": "پروفایل من",
+    "LOGOUT": "خروج",
+    "ON": "روشن",
+    "OFF": "خاموش"
+  },
+  "APPEARANCE": {
+    "TITLE": "تنظیمات ظاهری",
+    "LANGUAGE": "زبان",
+    "DIRECTION": "جهت",
+    "THEME": "تم",
+    "PALETTE": "پالت رنگ",
+    "LIGHT": "روشن",
+    "DARK": "تیره",
+    "LTR": "LTR",
+    "RTL": "RTL",
+    "WIREFRAME": "حالت وایرفریم",
+    "PALETTE_BLUE": "آبی",
+    "PALETTE_EMERALD": "زمردی",
+    "PALETTE_PURPLE": "بنفش",
+    "PALETTE_AMBER": "کهربایی"
+  },
+  "PROFILE": {
+    "PLACEHOLDER": "تنظیمات پروفایل اینجا نمایش داده می‌شود."
   }
 }
