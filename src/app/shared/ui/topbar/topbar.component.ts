@@ -13,7 +13,6 @@ import { UiState, stateClasses } from '../ui-state';
 })
 export class TopbarComponent {
   @Output() toggleSidebar = new EventEmitter<void>();
-  @Output() openAppearance = new EventEmitter<void>();
   @Input() variant: 'default' | 'dense' = 'default';
   @Input() state: UiState = 'default';
 

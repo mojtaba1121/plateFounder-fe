@@ -1,95 +1,60 @@
-<div class="space-y-5 text-sm">
-  <div class="space-y-2">
-    <div class="text-xs uppercase tracking-wide text-[var(--muted)]">
-      {{ 'APPEARANCE.LANGUAGE' | translate }}
-    </div>
-    <div class="flex items-center gap-2">
-      <button
-        class="h-9 px-3 rounded-[var(--r-md)] border border-[var(--border)] focus-visible:ring-2 focus-visible:ring-[color:var(--primary)]"
-        [ngClass]="{ 'bg-[var(--primary)] text-white border-transparent': i18n.language() === 'en' }"
-        (click)="setLanguage('en')"
-      >
+<div class="appearance-controls">
+  <section class="appearance-section">
+    <div class="section-title">{{ 'APPEARANCE.LANGUAGE' | translate }}</div>
+    <div class="segmented">
+      <button class="seg-btn" [class.active]="i18n.language() === 'en'" (click)="setLanguage('en')">
         EN
       </button>
-      <button
-        class="h-9 px-3 rounded-[var(--r-md)] border border-[var(--border)] focus-visible:ring-2 focus-visible:ring-[color:var(--primary)]"
-        [ngClass]="{ 'bg-[var(--primary)] text-white border-transparent': i18n.language() === 'fa' }"
-        (click)="setLanguage('fa')"
-      >
+      <button class="seg-btn" [class.active]="i18n.language() === 'fa'" (click)="setLanguage('fa')">
         FA
       </button>
     </div>
-  </div>
+  </section>
 
-  <div class="space-y-2">
-    <div class="text-xs uppercase tracking-wide text-[var(--muted)]">
-      {{ 'APPEARANCE.DIRECTION' | translate }}
-    </div>
-    <div class="flex items-center gap-2">
-      <button
-        class="h-9 px-3 rounded-[var(--r-md)] border border-[var(--border)] focus-visible:ring-2 focus-visible:ring-[color:var(--primary)]"
-        [ngClass]="{ 'bg-[var(--primary)] text-white border-transparent': theme.dir() === 'ltr' }"
-        (click)="setDir('ltr')"
-      >
+  <section class="appearance-section">
+    <div class="section-title">{{ 'APPEARANCE.DIRECTION' | translate }}</div>
+    <div class="segmented">
+      <button class="seg-btn" [class.active]="theme.dir() === 'ltr'" (click)="setDir('ltr')">
         {{ 'APPEARANCE.LTR' | translate }}
       </button>
-      <button
-        class="h-9 px-3 rounded-[var(--r-md)] border border-[var(--border)] focus-visible:ring-2 focus-visible:ring-[color:var(--primary)]"
-        [ngClass]="{ 'bg-[var(--primary)] text-white border-transparent': theme.dir() === 'rtl' }"
-        (click)="setDir('rtl')"
-      >
+      <button class="seg-btn" [class.active]="theme.dir() === 'rtl'" (click)="setDir('rtl')">
         {{ 'APPEARANCE.RTL' | translate }}
       </button>
     </div>
-  </div>
+  </section>
 
-  <div class="space-y-2">
-    <div class="text-xs uppercase tracking-wide text-[var(--muted)]">
-      {{ 'APPEARANCE.THEME' | translate }}
-    </div>
-    <div class="flex items-center gap-2">
-      <button
-        class="h-9 px-3 rounded-[var(--r-md)] border border-[var(--border)] focus-visible:ring-2 focus-visible:ring-[color:var(--primary)]"
-        [ngClass]="{ 'bg-[var(--primary)] text-white border-transparent': !theme.isDark() }"
-        (click)="setDark(false)"
-      >
+  <section class="appearance-section">
+    <div class="section-title">{{ 'APPEARANCE.THEME' | translate }}</div>
+    <div class="segmented">
+      <button class="seg-btn" [class.active]="!theme.isDark()" (click)="setDark(false)">
         {{ 'APPEARANCE.LIGHT' | translate }}
       </button>
-      <button
-        class="h-9 px-3 rounded-[var(--r-md)] border border-[var(--border)] focus-visible:ring-2 focus-visible:ring-[color:var(--primary)]"
-        [ngClass]="{ 'bg-[var(--primary)] text-white border-transparent': theme.isDark() }"
-        (click)="setDark(true)"
-      >
+      <button class="seg-btn" [class.active]="theme.isDark()" (click)="setDark(true)">
         {{ 'APPEARANCE.DARK' | translate }}
       </button>
     </div>
-  </div>
+  </section>
 
-  <div class="space-y-2">
-    <div class="text-xs uppercase tracking-wide text-[var(--muted)]">
-      {{ 'APPEARANCE.PALETTE' | translate }}
+  <section class="appearance-section">
+    <div class="section-title">{{ 'APPEARANCE.PALETTE' | translate }}</div>
+    <div class="palette-grid">
+      <button
+        *ngFor="let palette of palettes"
+        class="palette-chip"
+        [class.active]="theme.palette() === palette.value"
+        [attr.data-palette]="palette.value"
+        (click)="setPalette(palette.value)"
+      >
+        <span class="palette-dot"></span>
+        <span class="palette-label">{{ palette.label | translate }}</span>
+      </button>
     </div>
-    <select
-      class="w-full h-10 px-3 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] focus-visible:ring-2 focus-visible:ring-[color:var(--primary)]"
-      [value]="theme.palette()"
-      (change)="setPalette($any($event.target).value)"
-    >
-      <option *ngFor="let palette of palettes" [value]="palette.value">
-        {{ palette.label | translate }}
-      </option>
-    </select>
-  </div>
+  </section>
 
-  <div class="space-y-2">
-    <div class="text-xs uppercase tracking-wide text-[var(--muted)]">
-      {{ 'APPEARANCE.WIREFRAME' | translate }}
-    </div>
-    <button
-      class="h-9 px-3 rounded-[var(--r-md)] border border-[var(--border)] w-full text-left focus-visible:ring-2 focus-visible:ring-[color:var(--primary)]"
-      [ngClass]="{ 'bg-[var(--primary)] text-white border-transparent': theme.wireframe() }"
-      (click)="toggleWireframe()"
-    >
+  <section class="appearance-section">
+    <div class="section-title">{{ 'APPEARANCE.WIREFRAME' | translate }}</div>
+    <button class="toggle-btn" [class.active]="theme.wireframe()" (click)="toggleWireframe()">
       {{ theme.wireframe() ? ('COMMON.ON' | translate) : ('COMMON.OFF' | translate) }}
     </button>
-  </div>
+  </section>
 </div>

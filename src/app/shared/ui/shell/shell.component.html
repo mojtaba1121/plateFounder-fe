@@ -4,11 +4,35 @@
 >
   <app-sidebar [collapsed]="collapsed()" (toggleRequested)="toggleSidebar()"></app-sidebar>
   <div class="flex-1 min-w-0 flex flex-col">
-    <app-topbar (toggleSidebar)="toggleSidebar()" (openAppearance)="openAppearance()"></app-topbar>
+    <app-topbar (toggleSidebar)="toggleSidebar()"></app-topbar>
     <main class="flex-1 p-6 space-y-6 bg-[var(--bg)]">
       <router-outlet></router-outlet>
     </main>
   </div>
 </div>
+
+<button
+  class="appearance-launcher"
+  (click)="openAppearance()"
+  [attr.aria-label]="'APPEARANCE.TITLE' | translate"
+>
+  <svg
+    class="h-5 w-5"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <line x1="4" y1="6" x2="20" y2="6"></line>
+    <line x1="4" y1="12" x2="20" y2="12"></line>
+    <line x1="4" y1="18" x2="20" y2="18"></line>
+    <circle cx="9" cy="6" r="2"></circle>
+    <circle cx="15" cy="12" r="2"></circle>
+    <circle cx="9" cy="18" r="2"></circle>
+  </svg>
+</button>
 
 <app-appearance-drawer [open]="appearanceOpen()" (closed)="closeAppearance()"></app-appearance-drawer>
