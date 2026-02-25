@@ -1,13 +1,14 @@
 <!-- Tailwind mapping: bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] rounded-[var(--r-lg)] -->
 <div
-  class="px-4 py-3 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)]"
+  class="toast px-4 py-3 rounded-[var(--r-lg)] border border-white flex items-start gap-3"
+  [class.leaving]="leaving"
   [ngClass]="[
-    variant === 'success' ? 'border-[color:var(--success)]' : '',
-    variant === 'warning' ? 'border-[color:var(--warning)]' : '',
-    variant === 'danger' ? 'border-[color:var(--danger)]' : '',
-    variant === 'info' ? 'border-[color:var(--info)]' : '',
+    variant === 'success' ? 'bg-[color:var(--success)] text-white' : '',
+    variant === 'warning' ? 'bg-[color:var(--warning)] text-white' : '',
+    variant === 'danger' ? 'bg-[color:var(--danger)] text-white' : '',
+    variant === 'info' ? 'bg-[color:var(--info)] text-white' : '',
     ...stateClasses(state)
   ]"
 >
-  {{ message }}
+  <div class="toast-message text-sm leading-6">{{ message }}</div>
 </div>

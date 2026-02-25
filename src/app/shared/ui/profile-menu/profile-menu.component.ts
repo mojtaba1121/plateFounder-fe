@@ -4,6 +4,8 @@ import { Router, RouterModule } from '@angular/router';
 import { A11yModule } from '@angular/cdk/a11y';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { TranslateModule } from '@ngx-translate/core';
+import { finalize } from 'rxjs';
+import { AuthService } from '../../../core/services/auth.service';
 import { ThemeService } from '../../../core/services/theme.service';
 import { AvatarComponent } from '../avatar/avatar.component';
 
@@ -51,7 +53,11 @@ export class ProfileMenuComponent {
     }
   ];
 
-  constructor(private router: Router, public theme: ThemeService) {}
+  constructor(
+    private readonly router: Router,
+    public theme: ThemeService,
+    private readonly authService: AuthService
+  ) {}
 
   @HostListener('document:keydown.escape')
   onEscape(): void {
@@ -69,11 +75,15 @@ export class ProfileMenuComponent {
   }
 
   logout(): void {
-    localStorage.removeItem('pf.token');
-    localStorage.removeItem('token');
-    sessionStorage.removeItem('pf.token');
-    sessionStorage.removeItem('token');
-    this.close();
-    this.router.navigate(['/auth/login']);
+    this.authService
+      .logout()
+      .pipe(
+        finalize(() => {
+          this.authService.clearSession();
+          this.close();
+          void this.router.navigate(['/auth/login']);
+        })
+      )
+      .subscribe();
   }
 }

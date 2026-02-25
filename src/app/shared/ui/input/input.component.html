@@ -5,7 +5,8 @@
     class="w-full px-3 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--bg)]"
     [type]="type"
     [placeholder]="placeholder"
-    [(ngModel)]="model"
+    [ngModel]="model"
+    (ngModelChange)="onModelChange($event)"
     [ngClass]="variant === 'compact' ? 'h-9 text-sm' : 'h-10'"
   />
 </label>

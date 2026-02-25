@@ -1,0 +1,28 @@
+:host {
+  pointer-events: none;
+}
+
+.toast-stack {
+  position: fixed;
+  bottom: 1rem;
+  top: auto;
+  z-index: 9999;
+  width: min(360px, calc(100vw - 2rem));
+}
+
+:host-context(html[dir='rtl']) .toast-stack {
+  left: 1rem;
+  right: auto;
+  text-align: right;
+}
+
+:host-context(html[dir='ltr']) .toast-stack {
+  right: 1rem;
+  left: auto;
+  text-align: left;
+}
+
+app-toast {
+  pointer-events: auto;
+  display: block;
+}

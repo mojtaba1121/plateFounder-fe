@@ -21,6 +21,7 @@ import { SecuritySettingsComponent } from './features/settings/pages/security-se
 import { UiKitComponent } from './features/settings/pages/ui-kit/ui-kit.component';
 import { AppearanceSettingsComponent } from './features/settings/pages/appearance-settings/appearance-settings.component';
 import { ProfileSettingsComponent } from './features/settings/pages/profile-settings/profile-settings.component';
+import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'app/dashboard' },
@@ -36,6 +37,8 @@ export const routes: Routes = [
   {
     path: 'app',
     component: ShellComponent,
+    canActivate: [authGuard],
+    canActivateChild: [authGuard],
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
       { path: 'dashboard', component: DashboardHomeComponent },

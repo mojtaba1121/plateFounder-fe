@@ -1,1 +1,71 @@
 /* Toast styling driven by Tailwind utilities */
+:host {
+  --toast-shift: 12px;
+  display: block;
+}
+
+:host-context(html[dir='rtl']) {
+  --toast-shift: -12px;
+}
+
+.toast {
+  animation: toast-enter 220ms ease-out;
+  will-change: transform, opacity;
+  flex-direction: row-reverse;
+  text-align: left;
+}
+
+.toast-icon {
+  margin-top: 2px;
+}
+
+.toast-message {
+  flex: 1;
+  text-align: left;
+}
+
+:host-context(html[dir='rtl']) .toast {
+  flex-direction: row;
+  text-align: right;
+}
+
+:host-context(html[dir='rtl']) .toast-message {
+  text-align: right;
+}
+
+.toast.leaving {
+  animation: toast-exit 200ms ease-in forwards;
+}
+
+@keyframes toast-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--toast-shift), 6px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes toast-exit {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(var(--toast-shift), 6px, 0) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+
+  .toast.leaving {
+    animation: none;
+    opacity: 0;
+  }
+}

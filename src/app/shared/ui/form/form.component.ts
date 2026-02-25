@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { UiState, stateClasses } from '../ui-state';
 
 @Component({
@@ -13,6 +13,12 @@ export class FormComponent {
   @Input() title = '';
   @Input() state: UiState = 'default';
   @Input() variant: 'default' | 'compact' = 'default';
+  @Output() submitted = new EventEmitter<void>();
 
   readonly stateClasses = stateClasses;
+
+  onSubmit(event: Event): void {
+    event.preventDefault();
+    this.submitted.emit();
+  }
 }

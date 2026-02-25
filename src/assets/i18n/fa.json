@@ -13,6 +13,7 @@
     "SEARCH": "جستجو",
     "NOTIFICATIONS": "اعلان‌ها",
     "LOGIN": "ورود",
+    "USERNAME": "نام کاربری",
     "PASSWORD": "رمز عبور",
     "OTP": "رمز یکبار مصرف",
     "CAPTCHA": "کد کپچا",
@@ -30,6 +31,89 @@
     "LOGOUT": "خروج",
     "ON": "روشن",
     "OFF": "خاموش"
+  },
+  "ERRORS": {
+    "NETWORK": "ارتباط با سرور برقرار نشد.",
+    "SERVER": "خطای سرور رخ داد.",
+    "REQUEST_FAILED": "درخواست ناموفق بود.",
+    "UNAUTHORIZED": "دسترسی غیرمجاز است.",
+    "FORBIDDEN": "اجازه دسترسی ندارید.",
+    "NOT_FOUND": "یافت نشد.",
+    "INVALID_CREDENTIALS": "نام کاربری یا رمز عبور اشتباه است.",
+    "CAPTCHA_REQUIRED": "کپچا الزامی است.",
+    "CAPTCHA_INVALID": "کد کپچا اشتباه است.",
+    "USER_DISABLED": "حساب کاربری غیرفعال است.",
+    "TOKEN_EXPIRED": "توکن منقضی شده است.",
+    "TOKEN_INVALID": "توکن نامعتبر است.",
+    "TOO_MANY_REQUESTS": "تعداد درخواست زیاد است.",
+    "VALIDATION_ERROR": "اطلاعات نامعتبر است.",
+    "common": {
+      "internal_error": "خطای داخلی رخ داد."
+    },
+    "auth": {
+      "captcha_check_failed": "بررسی کپچا ناموفق بود.",
+      "invalid_json": "بدنه درخواست نامعتبر است.",
+      "validation_failed": "اعتبارسنجی ناموفق بود.",
+      "captcha_required": "کپچا الزامی است.",
+      "invalid_credentials": "نام کاربری یا رمز عبور اشتباه است.",
+      "inactive_user": "حساب کاربری غیرفعال است.",
+      "login_failed": "ورود ناموفق بود.",
+      "invalid_refresh_token": "توکن رفرش نامعتبر است.",
+      "refresh_failed": "تمدید توکن ناموفق بود.",
+      "logout_failed": "خروج ناموفق بود.",
+      "change_password_failed": "تغییر رمز عبور ناموفق بود.",
+      "missing_token": "توکن ارسال نشده است.",
+      "invalid_token": "توکن نامعتبر است.",
+      "session_expired": "نشست منقضی شده است.",
+      "forbidden": "اجازه دسترسی ندارید."
+    },
+    "users": {
+      "invalid_json": "بدنه درخواست نامعتبر است.",
+      "validation_failed": "اعتبارسنجی ناموفق بود.",
+      "invalid_role": "نقش نامعتبر است.",
+      "missing_username": "نام کاربری ارسال نشده است.",
+      "user_not_found": "کاربر یافت نشد.",
+      "failed_to_create_user": "ایجاد کاربر ناموفق بود.",
+      "failed_to_list_users": "دریافت لیست کاربران ناموفق بود.",
+      "failed_to_get_user": "دریافت اطلاعات کاربر ناموفق بود.",
+      "failed_to_update_user": "به‌روزرسانی کاربر ناموفق بود.",
+      "failed_to_delete_user": "حذف کاربر ناموفق بود.",
+      "failed_to_change_password": "تغییر رمز عبور ناموفق بود."
+    },
+    "sessions": {
+      "invalid_json": "بدنه درخواست نامعتبر است.",
+      "missing_session_id": "شناسه نشست ارسال نشده است.",
+      "session_ids_required": "شناسه نشست‌ها الزامی است.",
+      "session_not_found": "نشست یافت نشد.",
+      "failed_to_list_sessions": "دریافت لیست نشست‌ها ناموفق بود.",
+      "failed_to_delete_session": "حذف نشست ناموفق بود.",
+      "failed_to_delete_sessions": "حذف نشست‌ها ناموفق بود."
+    },
+    "devices": {
+      "invalid_json": "بدنه درخواست نامعتبر است.",
+      "validation_failed": "اعتبارسنجی ناموفق بود.",
+      "invalid_device_type": "نوع دستگاه نامعتبر است.",
+      "missing_device_code": "کد دستگاه ارسال نشده است.",
+      "failed_to_create_device": "ایجاد دستگاه ناموفق بود.",
+      "failed_to_list_devices": "دریافت لیست دستگاه‌ها ناموفق بود.",
+      "failed_to_update_device": "به‌روزرسانی دستگاه ناموفق بود."
+    },
+    "plates": {
+      "invalid_json": "بدنه درخواست نامعتبر است.",
+      "validation_failed": "اعتبارسنجی ناموفق بود.",
+      "invalid_status": "وضعیت نامعتبر است.",
+      "failed_to_update_plate": "به‌روزرسانی پلاک ناموفق بود."
+    },
+    "reports": {
+      "invalid_from": "تاریخ شروع نامعتبر است.",
+      "invalid_to": "تاریخ پایان نامعتبر است.",
+      "invalid_limit": "حد مجاز نامعتبر است.",
+      "failed_to_query_events": "دریافت رویدادها ناموفق بود.",
+      "failed_to_query_alerts": "دریافت هشدارها ناموفق بود."
+    },
+    "openapi": {
+      "missing": "مستندات OpenAPI یافت نشد."
+    }
   },
   "APPEARANCE": {
     "TITLE": "تنظیمات ظاهری",

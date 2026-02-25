@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { UiState, stateClasses } from '../ui-state';
 
@@ -17,6 +17,12 @@ export class InputComponent {
   @Input() state: UiState = 'default';
   @Input() variant: 'default' | 'compact' = 'default';
   @Input() model = '';
+  @Output() modelChange = new EventEmitter<string>();
 
   readonly stateClasses = stateClasses;
+
+  onModelChange(value: string): void {
+    this.model = value;
+    this.modelChange.emit(value);
+  }
 }

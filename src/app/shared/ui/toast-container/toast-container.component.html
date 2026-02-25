@@ -1,0 +1,11 @@
+<div
+  class="toast-stack space-y-2"
+  *ngIf="items$ | async as items"
+>
+  <app-toast
+    *ngFor="let item of items; trackBy: trackById"
+    [message]="item.message"
+    [variant]="item.variant"
+    [leaving]="item.leaving"
+  />
+</div>

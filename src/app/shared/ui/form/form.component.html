@@ -2,6 +2,7 @@
 <form
   class="bg-[var(--surface)] border border-[var(--border)] rounded-[var(--r-lg)] space-y-4"
   [ngClass]="[variant === 'compact' ? 'p-4' : 'p-6', ...stateClasses(state)]"
+  (submit)="onSubmit($event)"
 >
   <div *ngIf="title" class="text-sm font-semibold">{{ title }}</div>
   <ng-content />

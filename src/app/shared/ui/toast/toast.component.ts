@@ -13,6 +13,7 @@ export class ToastComponent {
   @Input() message = '';
   @Input() variant: 'info' | 'success' | 'warning' | 'danger' = 'info';
   @Input() state: UiState = 'default';
+  @Input() leaving = false;
 
   readonly stateClasses = stateClasses;
 }

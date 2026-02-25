@@ -13,6 +13,7 @@
     "SEARCH": "Search",
     "NOTIFICATIONS": "Notifications",
     "LOGIN": "Login",
+    "USERNAME": "Username",
     "PASSWORD": "Password",
     "OTP": "One-Time Password (OTP)",
     "CAPTCHA": "CAPTCHA",
@@ -30,6 +31,89 @@
     "LOGOUT": "Logout",
     "ON": "On",
     "OFF": "Off"
+  },
+  "ERRORS": {
+    "NETWORK": "Unable to reach the server.",
+    "SERVER": "A server error occurred.",
+    "REQUEST_FAILED": "The request failed.",
+    "UNAUTHORIZED": "Unauthorized.",
+    "FORBIDDEN": "Access denied.",
+    "NOT_FOUND": "Not found.",
+    "INVALID_CREDENTIALS": "Invalid username or password.",
+    "CAPTCHA_REQUIRED": "Captcha is required.",
+    "CAPTCHA_INVALID": "Invalid captcha code.",
+    "USER_DISABLED": "User account is disabled.",
+    "TOKEN_EXPIRED": "Token has expired.",
+    "TOKEN_INVALID": "Token is invalid.",
+    "TOO_MANY_REQUESTS": "Too many requests.",
+    "VALIDATION_ERROR": "Invalid input.",
+    "common": {
+      "internal_error": "An internal error occurred."
+    },
+    "auth": {
+      "captcha_check_failed": "Captcha check failed.",
+      "invalid_json": "Invalid request body.",
+      "validation_failed": "Validation failed.",
+      "captcha_required": "Captcha is required.",
+      "invalid_credentials": "Invalid username or password.",
+      "inactive_user": "User account is inactive.",
+      "login_failed": "Login failed.",
+      "invalid_refresh_token": "Invalid refresh token.",
+      "refresh_failed": "Token refresh failed.",
+      "logout_failed": "Logout failed.",
+      "change_password_failed": "Password change failed.",
+      "missing_token": "Missing token.",
+      "invalid_token": "Invalid token.",
+      "session_expired": "Session expired.",
+      "forbidden": "Access denied."
+    },
+    "users": {
+      "invalid_json": "Invalid request body.",
+      "validation_failed": "Validation failed.",
+      "invalid_role": "Invalid role.",
+      "missing_username": "Missing username.",
+      "user_not_found": "User not found.",
+      "failed_to_create_user": "Failed to create user.",
+      "failed_to_list_users": "Failed to list users.",
+      "failed_to_get_user": "Failed to get user.",
+      "failed_to_update_user": "Failed to update user.",
+      "failed_to_delete_user": "Failed to delete user.",
+      "failed_to_change_password": "Failed to change password."
+    },
+    "sessions": {
+      "invalid_json": "Invalid request body.",
+      "missing_session_id": "Missing session ID.",
+      "session_ids_required": "Session IDs are required.",
+      "session_not_found": "Session not found.",
+      "failed_to_list_sessions": "Failed to list sessions.",
+      "failed_to_delete_session": "Failed to delete session.",
+      "failed_to_delete_sessions": "Failed to delete sessions."
+    },
+    "devices": {
+      "invalid_json": "Invalid request body.",
+      "validation_failed": "Validation failed.",
+      "invalid_device_type": "Invalid device type.",
+      "missing_device_code": "Missing device code.",
+      "failed_to_create_device": "Failed to create device.",
+      "failed_to_list_devices": "Failed to list devices.",
+      "failed_to_update_device": "Failed to update device."
+    },
+    "plates": {
+      "invalid_json": "Invalid request body.",
+      "validation_failed": "Validation failed.",
+      "invalid_status": "Invalid status.",
+      "failed_to_update_plate": "Failed to update plate."
+    },
+    "reports": {
+      "invalid_from": "Invalid start date.",
+      "invalid_to": "Invalid end date.",
+      "invalid_limit": "Invalid limit.",
+      "failed_to_query_events": "Failed to query events.",
+      "failed_to_query_alerts": "Failed to query alerts."
+    },
+    "openapi": {
+      "missing": "OpenAPI document not found."
+    }
   },
   "APPEARANCE": {
     "TITLE": "Appearance",
