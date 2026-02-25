@@ -12,6 +12,7 @@
   "COMMON": {
     "SEARCH": "جستجو",
     "NOTIFICATIONS": "اعلان‌ها",
+    "LOGIN_TITLE":"ورود به سیستم",
     "LOGIN": "ورود",
     "USERNAME": "نام کاربری",
     "PASSWORD": "رمز عبور",

@@ -7,14 +7,12 @@ import { CaptchaChallengeDto } from '../../../../core/dto/captcha-challenge.dto'
 import { ErrorResponseDto } from '../../../../core/dto/error-response.dto';
 import { AuthService } from '../../../../core/services/auth.service';
 import { ErrorMessageService } from '../../../../core/services/error-message.service';
-import { CardComponent } from '../../../../shared/ui/card/card.component';
-import { FormComponent } from '../../../../shared/ui/form/form.component';
 import { InputComponent } from '../../../../shared/ui/input/input.component';
 
 @Component({
   selector: 'app-login-page',
   standalone: true,
-  imports: [CommonModule, RouterModule, TranslateModule, CardComponent, FormComponent, InputComponent],
+  imports: [CommonModule, RouterModule, TranslateModule, InputComponent],
   templateUrl: './login-page.component.html',
   styleUrl: './login-page.component.css'
 })

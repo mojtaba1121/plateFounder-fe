@@ -12,6 +12,7 @@
   "COMMON": {
     "SEARCH": "Search",
     "NOTIFICATIONS": "Notifications",
+    "LOGIN_TITLE":"Login to your account",
     "LOGIN": "Login",
     "USERNAME": "Username",
     "PASSWORD": "Password",

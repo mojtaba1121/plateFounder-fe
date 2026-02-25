@@ -1,45 +1,51 @@
-<div class="min-h-screen flex items-center justify-center bg-[var(--bg)] p-6">
-  <app-card title="{{ 'COMMON.LOGIN' | translate }}" class="w-full max-w-lg">
-    <app-form (submitted)="onSubmit()">
-      <app-input [label]="('COMMON.USERNAME' | translate)" placeholder="name@company.com" [(model)]="form.username" />
-      <app-input
-        label="{{ 'COMMON.PASSWORD' | translate }}"
-        type="password"
-        placeholder="••••••"
-        [(model)]="form.password"
-      />
-      <div *ngIf="captchaRequired" class="space-y-2">
-        <div class="text-sm text-[var(--muted)]">{{ 'COMMON.CAPTCHA' | translate }}</div>
-        <div class="flex items-center gap-2">
-          <div class="h-12 flex-1 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--bg)]">
-            <img
-              *ngIf="captchaImage"
-              [src]="captchaImage"
-              alt="captcha"
-              class="h-full w-full object-contain"
-            />
+<div class="login-shell">
+  <div class="login-orb orb-one"></div>
+  <div class="login-orb orb-two"></div>
+  <div class="login-glow"></div>
+
+  <div class="login-grid">
+    <aside class="login-hero">
+      <div class="brand-chip">PF</div>
+      <h1 class="brand-title">PlateFounder</h1>
+      <p class="brand-sub">کنسول مدیریتی برای تجربه‌ای سریع و امن</p>
+    </aside>
+
+    <section class="login-panel">
+      <div class="panel-header">
+        <div class="panel-title">{{ 'COMMON.LOGIN_TITLE' | translate }}</div>
+        <div class="panel-sub">خوش آمدید! لطفا وارد حساب شوید.</div>
+      </div>
+
+      <form class="login-form" (submit)="$event.preventDefault(); onSubmit()">
+        <app-input [label]="('COMMON.USERNAME' | translate)" placeholder="name@company.com" [(model)]="form.username" />
+        <app-input
+          label="{{ 'COMMON.PASSWORD' | translate }}"
+          type="password"
+          placeholder="••••••"
+          [(model)]="form.password"
+        />
+        <div *ngIf="captchaRequired" class="captcha-block">
+          <div class="captcha-label">{{ 'COMMON.CAPTCHA' | translate }}</div>
+          <div class="captcha-row">
+            <div class="captcha-box">
+              <img *ngIf="captchaImage" [src]="captchaImage" alt="captcha" />
+            </div>
+            <button
+              type="button"
+              class="captcha-refresh"
+              [disabled]="isSubmitting || isCheckingCaptcha"
+              (click)="refreshCaptcha()"
+            >
+              ↻
+            </button>
           </div>
-          <button
-            type="button"
-            class="h-12 px-3 rounded-[var(--r-md)] border border-[var(--border)]"
-            [disabled]="isSubmitting || isCheckingCaptcha"
-            (click)="refreshCaptcha()"
-          >
-            ↻
-          </button>
+          <app-input label="" [placeholder]="('COMMON.CAPTCHA' | translate)" [(model)]="form.captchaCode" />
         </div>
-        <app-input label="" [placeholder]="('COMMON.CAPTCHA' | translate)" [(model)]="form.captchaCode" />
-      </div>
-      <button
-        type="submit"
-        class="h-11 w-full rounded-[var(--r-md)] bg-[var(--primary)] text-white"
-        [disabled]="isSubmitting"
-      >
-        {{ isSubmitting ? 'در حال ورود...' : ('COMMON.LOGIN' | translate) }}
-      </button>
-      <div class="text-sm text-center text-[var(--muted)]">
-        <a routerLink="/auth/forgot" class="underline">{{ 'COMMON.FORGOT_PASSWORD' | translate }}</a>
-      </div>
-    </app-form>
-  </app-card>
+        <button type="submit" class="login-submit" [disabled]="isSubmitting">
+          {{ isSubmitting ? 'در حال ورود...' : ('COMMON.LOGIN' | translate) }}
+        </button>
+
+      </form>
+    </section>
+  </div>
 </div>
