@@ -51,7 +51,7 @@
     </div>
   </section>
 
-  <section class="appearance-section">
+  <section class="appearance-section" *ngIf="!theme.isDark()">
     <div class="section-title">{{ 'APPEARANCE.WIREFRAME' | translate }}</div>
     <button class="toggle-btn" [class.active]="theme.wireframe()" (click)="toggleWireframe()">
       {{ theme.wireframe() ? ('COMMON.ON' | translate) : ('COMMON.OFF' | translate) }}
