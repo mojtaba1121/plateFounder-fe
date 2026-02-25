@@ -12,6 +12,7 @@ import { UiState, stateClasses } from '../ui-state';
 export class AvatarComponent {
   @Input() name = 'User';
   @Input() size = 40;
+  @Input() imageSrc = '';
   @Input() state: UiState = 'default';
   @Input() variant: 'round' | 'square' = 'round';
 

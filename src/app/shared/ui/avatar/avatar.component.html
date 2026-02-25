@@ -8,5 +8,11 @@
     ...stateClasses(state)
   ]"
 >
-  {{ initials() }}
+  <img
+    *ngIf="imageSrc; else initialsTpl"
+    [src]="imageSrc"
+    [alt]="name"
+    class="h-full w-full object-cover"
+  />
+  <ng-template #initialsTpl>{{ initials() }}</ng-template>
 </div>

@@ -1,13 +1,12 @@
 <div class="relative" cdkOverlayOrigin #trigger="cdkOverlayOrigin">
   <button
-    class="h-10 px-2 flex items-center gap-2 rounded-[var(--r-md)] border border-[var(--border)] hover:border-[var(--primary)] focus-visible:ring-2 focus-visible:ring-[color:var(--primary)]"
+    class="h-11 w-11 rounded-full border border-[var(--border)] hover:border-[var(--primary)] focus-visible:ring-2 focus-visible:ring-[color:var(--primary)] flex items-center justify-center overflow-hidden"
     (click)="toggle()"
     [attr.aria-expanded]="open"
     aria-haspopup="menu"
     [attr.aria-label]="'COMMON.MY_PROFILE' | translate"
   >
-    <app-avatar name="Admin User" [size]="32" />
-    <span class="text-xs">▾</span>
+    <app-avatar name="Admin User" [size]="36" />
   </button>
 </div>
 
@@ -43,12 +42,12 @@
     >
       {{ 'NAV.SETTINGS' | translate }}
     </a>
-    <button
-      class="w-full text-left px-3 py-2 rounded-[var(--r-md)] hover:bg-[var(--bg)] focus-visible:ring-2 focus-visible:ring-[color:var(--primary)]"
+    <a
+      class="block px-3 py-2 rounded-[var(--r-md)] hover:bg-[var(--bg)] focus-visible:ring-2 focus-visible:ring-[color:var(--primary)]"
       role="menuitem"
       (click)="logout()"
     >
       {{ 'COMMON.LOGOUT' | translate }}
-    </button>
+    </a>
   </div>
 </ng-template>

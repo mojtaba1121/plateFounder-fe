@@ -1,4 +1,30 @@
 /* Layout handled via Tailwind utilities */
+.shell-layout {
+  flex-direction: row;
+}
+
+.shell-layout.rtl,
+:host-context(html[dir='rtl']) .shell-layout {
+  flex-direction: row-reverse;
+}
+
+.shell-sidebar {
+  order: 0;
+}
+
+.shell-main {
+  order: 1;
+}
+
+.shell-layout.rtl .shell-sidebar,
+:host-context(html[dir='rtl']) .shell-sidebar {
+  order: 1;
+}
+
+.shell-layout.rtl .shell-main,
+:host-context(html[dir='rtl']) .shell-main {
+  order: 0;
+}
 .appearance-launcher {
   position: fixed;
   top: 50%;

@@ -1,9 +1,9 @@
 <div
-  class="min-h-screen bg-[var(--bg)] text-[var(--text)] flex"
-  [ngClass]="{ 'flex-row-reverse': theme.dir() === 'rtl' }"
+  class="shell-layout min-h-screen bg-[var(--bg)] text-[var(--text)] flex"
+  [class.rtl]="theme.dir() === 'rtl'"
 >
-  <app-sidebar [collapsed]="collapsed()" (toggleRequested)="toggleSidebar()"></app-sidebar>
-  <div class="flex-1 min-w-0 flex flex-col">
+  <app-sidebar class="shell-sidebar" [collapsed]="collapsed()" (toggleRequested)="toggleSidebar()"></app-sidebar>
+  <div class="shell-main flex-1 min-w-0 flex flex-col">
     <app-topbar (toggleSidebar)="toggleSidebar()"></app-topbar>
     <main class="flex-1 p-6 space-y-6 bg-[var(--bg)]">
       <router-outlet></router-outlet>

@@ -1,1 +1,12 @@
 /* Layout driven by Tailwind utilities */
+nav a {
+  width: 100%;
+}
+
+:host-context(html[dir='rtl']) nav {
+  text-align: right;
+}
+
+:host-context(html[dir='rtl']) nav a {
+  justify-content: flex-start;
+}
