@@ -1,0 +1,65 @@
+/* Profile menu styling via Tailwind utilities */
+.profile-panel {
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+}
+
+.panel-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: var(--r-lg);
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.12), rgba(14, 165, 233, 0.08));
+  justify-content: center;
+  text-align: center;
+}
+
+:host-context(html.dark) .panel-header {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.25), rgba(14, 165, 233, 0.15));
+}
+
+.panel-meta {
+  display: grid;
+  gap: 4px;
+  text-align: center;
+}
+
+.panel-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.panel-role {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.panel-action {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: var(--r-md);
+  color: var(--text);
+  text-decoration: none;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.panel-action:hover {
+  background: var(--bg);
+}
+
+.panel-action:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.panel-action.danger {
+  color: var(--danger);
+}
+
+.panel-action.danger:hover {
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+}
+

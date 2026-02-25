@@ -21,32 +21,26 @@
   (detach)="close()"
 >
   <div
-    class="min-w-[200px] bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] rounded-xl shadow-lg p-2"
+    class="profile-panel min-w-[240px] bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] rounded-2xl shadow-lg"
     role="menu"
     cdkTrapFocus
     [cdkTrapFocusAutoCapture]="true"
   >
-    <a
-      class="block px-3 py-2 rounded-[var(--r-md)] hover:bg-[var(--bg)] focus-visible:ring-2 focus-visible:ring-[color:var(--primary)]"
-      routerLink="/app/settings/profile"
-      role="menuitem"
-      (click)="close()"
-    >
+    <div class="panel-header">
+      <app-avatar name="Admin User" [size]="52" />
+      <div class="panel-meta">
+        <div class="panel-name">Admin User</div>
+        <div class="panel-role">مدیر سیستم</div>
+      </div>
+    </div>
+
+    <a class="panel-action" routerLink="/app/settings/profile" role="menuitem" (click)="close()">
       {{ 'COMMON.MY_PROFILE' | translate }}
     </a>
-    <a
-      class="block px-3 py-2 rounded-[var(--r-md)] hover:bg-[var(--bg)] focus-visible:ring-2 focus-visible:ring-[color:var(--primary)]"
-      routerLink="/app/settings"
-      role="menuitem"
-      (click)="close()"
-    >
+    <a class="panel-action" routerLink="/app/settings" role="menuitem" (click)="close()">
       {{ 'NAV.SETTINGS' | translate }}
     </a>
-    <a
-      class="block px-3 py-2 rounded-[var(--r-md)] hover:bg-[var(--bg)] focus-visible:ring-2 focus-visible:ring-[color:var(--primary)]"
-      role="menuitem"
-      (click)="logout()"
-    >
+    <a class="panel-action danger" role="menuitem" (click)="logout()">
       {{ 'COMMON.LOGOUT' | translate }}
     </a>
   </div>
