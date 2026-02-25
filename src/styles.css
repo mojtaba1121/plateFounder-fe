@@ -3,6 +3,30 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: "IRANSansRegular";
+  src: url("/fonts/IRANSansRegular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IRANSansMedium";
+  src: url("/fonts/IRANSansMedium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IRANSansUltraLight";
+  src: url("/fonts/IRANSansUltraLight.ttf") format("truetype");
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
 html,
 body {
   height: 100%;
@@ -15,15 +39,30 @@ body {
 }
 
 html[dir='rtl'] body {
-  font-family: "Tahoma", "Segoe UI", "Arial", sans-serif;
+  font-family: "IRANSansRegular", "Tahoma", "Segoe UI", "Arial", sans-serif;
   direction: rtl;
   text-align: right;
 }
 
 html[dir='ltr'] body {
-  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-family: "IRANSansRegular", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   direction: ltr;
   text-align: left;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.title-font {
+  font-family: "IRANSansMedium", "IRANSansRegular", "Tahoma", "Segoe UI", "Arial", sans-serif;
+}
+
+small,
+.caption {
+  font-family: "IRANSansUltraLight", "IRANSansRegular", "Tahoma", "Segoe UI", "Arial", sans-serif;
 }
 
 * {
